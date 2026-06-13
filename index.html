@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunder Yogshala & Wellness — Narela, Delhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #7A9E7E;
+    --sage-light: #A8C4AB;
+    --sage-pale: #EAF1EB;
+    --sand: #F4E8D0;
+    --sand-dark: #E8D4B0;
+    --terra: #C97B63;
+    --terra-dark: #A85F48;
+    --ivory: #FFFCF7;
+    --forest: #2D4739;
+    --forest-light: #3D5C4A;
+    --text-muted: #6B7F72;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--ivory);
+    color: var(--forest);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .logo-font { font-family: 'Cormorant Garamond', serif; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(255,252,247,0.97);
+    padding: 14px 5%;
+    box-shadow: 0 1px 24px rgba(45,71,57,0.08);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--forest); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--terra) !important; }
+  .nav-cta {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 10px 22px;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    color: white;
+    border-radius: 40px;
+    transition: all 0.3s;
+  }
+  nav.scrolled .nav-cta { border-color: var(--sage); color: var(--forest); }
+  .nav-cta:hover { background: var(--terra); border-color: var(--terra); color: white !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 1.5px; background: white; transition: background 0.4s; }
+  nav.scrolled .hamburger span { background: var(--forest); }
+
+  /* ===== HERO ===== */
+  #hero {
+    position: relative;
+    height: 100vh; min-height: 640px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #2a4a35 0%, #1a3228 40%, #3a5a42 100%);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(122,158,126,0.15) 0%, rgba(45,71,57,0.6) 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-lotus {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 600px; opacity: 0.04;
+    animation: slowRotate 60s linear infinite;
+  }
+  @keyframes slowRotate { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 800px; padding: 0 24px;
+    animation: heroFadeUp 1.2s ease both;
+  }
+  @keyframes heroFadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage-light); margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--sage-light); opacity: 0.5;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    color: white; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero-title em { font-style: italic; color: #A8C4AB; }
+  .hero-sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px; font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px; margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn-primary {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 16px 36px; border-radius: 50px;
+    background: var(--terra); color: white;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--terra-dark); transform: translateY(-2px); }
+  .btn-outline {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 34px; border-radius: 50px;
+    background: transparent; color: white;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.5);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+  .btn-whatsapp {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 14px 28px; border-radius: 50px;
+    background: #25D366; color: white;
+    text-decoration: none; border: none;
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-whatsapp:hover { background: #1da551; transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+  .hero-scroll span { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent); }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: var(--forest);
+    padding: 28px 5%;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center; gap: 1px;
+  }
+  .stat-item { padding: 8px 20px; }
+  .stat-item:not(:last-child) { border-right: 1px solid rgba(255,255,255,0.1); }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: var(--sand);
+    display: block;
+  }
+  .stat-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage-light); margin-top: 4px; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 5%; }
+  .section-eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--terra); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::after { content: ''; display: block; width: 40px; height: 1px; background: var(--terra); opacity: 0.5; }
+  .section-title { font-size: clamp(32px, 4vw, 52px); color: var(--forest); margin-bottom: 20px; }
+  .section-subtitle { font-size: 17px; font-weight: 300; color: var(--text-muted); max-width: 560px; line-height: 1.8; }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: var(--ivory);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative;
+    border-radius: 4px; overflow: hidden;
+  }
+  .about-image-wrap img {
+    width: 100%; height: 560px; object-fit: cover;
+    display: block;
+    border-radius: 4px;
+  }
+  .about-badge {
+    position: absolute; bottom: 32px; left: -24px;
+    background: var(--terra); color: white;
+    padding: 20px 28px; border-radius: 4px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(201,123,99,0.3);
+  }
+  .about-badge .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px; line-height: 1; display: block;
+  }
+  .about-badge span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+  .about-content { padding: 20px 0; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .about-value {
+    padding: 18px 20px;
+    background: var(--sand);
+    border-radius: 4px;
+    border-left: 3px solid var(--sage);
+  }
+  .about-value h4 { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 600; color: var(--forest); letter-spacing: 0.05em; }
+  .about-value p { font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+
+  /* ===== PROGRAMS ===== */
+  #programs { background: var(--sand); padding: 100px 5%; }
+  .programs-header { text-align: center; max-width: 600px; margin: 0 auto 64px; }
+  .programs-header .section-eyebrow { justify-content: center; }
+  .programs-header .section-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--terra); opacity: 0.5; }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .program-card {
+    background: var(--ivory);
+    border-radius: 4px; overflow: hidden;
+    position: relative;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+  .program-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(45,71,57,0.12); }
+  .program-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .program-body { padding: 24px; }
+  .program-icon { font-size: 22px; margin-bottom: 12px; }
+  .program-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--forest); margin-bottom: 8px; }
+  .program-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .program-tag {
+    display: inline-block; margin-top: 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--terra); padding-bottom: 2px;
+    border-bottom: 1px solid var(--terra);
+  }
+
+  /* ===== BENEFITS ===== */
+  #benefits {
+    background: var(--forest);
+    padding: 100px 5%;
+    text-align: center;
+  }
+  #benefits .section-title { color: white; }
+  #benefits .section-subtitle { color: rgba(255,255,255,0.6); margin: 0 auto 64px; }
+  #benefits .section-eyebrow { color: var(--sand); justify-content: center; }
+  #benefits .section-eyebrow::after { background: var(--sand); }
+  #benefits .section-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--sand); opacity: 0.5; }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .benefit-item {
+    padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  .benefit-item:hover { background: rgba(255,255,255,0.04); }
+  .benefit-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+  .benefit-item h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--sand); margin-bottom: 10px; }
+  .benefit-item p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* ===== JOURNEY ===== */
+  #journey { background: var(--ivory); }
+  .journey-wrap { max-width: 800px; margin: 64px auto 0; }
+  .journey-step { display: grid; grid-template-columns: 80px 1fr; gap: 32px; align-items: start; margin-bottom: 8px; }
+  .journey-num {
+    width: 64px; height: 64px;
+    border-radius: 50%; border: 1.5px solid var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 500; color: var(--sage);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .journey-step:hover .journey-num { background: var(--sage); color: white; }
+  .journey-connector { width: 1px; height: 40px; background: var(--sage-light); margin: 0 0 0 32px; opacity: 0.4; }
+  .journey-content { padding-top: 16px; }
+  .journey-content h3 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--forest); margin-bottom: 8px; }
+  .journey-content p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+  .journey-tag { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terra); }
+
+  /* ===== GALLERY ===== */
+  #gallery { background: var(--sand); padding: 100px 5%; }
+  .gallery-header { text-align: center; margin-bottom: 48px; }
+  .gallery-header .section-eyebrow { justify-content: center; }
+  .gallery-header .section-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--terra); opacity: 0.5; display: block; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 12px;
+  }
+  .gallery-item { overflow: hidden; border-radius: 4px; position: relative; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+  .gallery-item:nth-child(2) { grid-column: span 4; }
+  .gallery-item:nth-child(3) { grid-column: span 3; }
+  .gallery-item:nth-child(4) { grid-column: span 3; }
+  .gallery-item:nth-child(5) { grid-column: span 4; }
+  .gallery-item:nth-child(6) { grid-column: span 5; grid-row: span 1; }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(45,71,57,0.7) 0%, transparent 100%);
+    padding: 24px 20px 16px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+  .gallery-caption span { font-size: 13px; font-weight: 500; color: white; letter-spacing: 0.05em; }
+
+  /* ===== MEDITATION ===== */
+  #meditation {
+    background: var(--forest);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    min-height: 560px;
+    padding: 0;
+  }
+  .meditation-img { height: 560px; object-fit: cover; width: 100%; display: block; }
+  .meditation-content {
+    padding: 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .meditation-content .section-title { color: white; }
+  .meditation-content .section-subtitle { color: rgba(255,255,255,0.6); }
+  .meditation-content .section-eyebrow { color: var(--sand); }
+  .meditation-content .section-eyebrow::after { background: var(--sand); }
+  .meditation-features { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .meditation-feature { display: flex; align-items: flex-start; gap: 16px; }
+  .med-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); flex-shrink: 0; margin-top: 7px; }
+  .meditation-feature p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background: var(--ivory); text-align: center; }
+  .testimonials-header { margin-bottom: 56px; }
+  .testimonials-header .section-eyebrow { justify-content: center; }
+  .testimonials-header .section-eyebrow::before { content:''; display:block; width:40px; height:1px; background:var(--terra); opacity:0.5; }
+  .rating-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .stars { color: #E8A44A; font-size: 20px; letter-spacing: 2px; }
+  .rating-text { font-size: 14px; color: var(--text-muted); }
+  .testimonials-slider { position: relative; overflow: hidden; }
+  .testimonials-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .testimonial-card {
+    min-width: calc(33.333% - 16px);
+    margin: 0 8px;
+    background: var(--sand);
+    border-radius: 4px; padding: 36px 32px;
+    text-align: left; flex-shrink: 0;
+  }
+  .testimonial-quote { font-size: 40px; line-height: 1; color: var(--terra); font-family: 'DM Serif Display', serif; margin-bottom: 16px; }
+  .testimonial-text { font-size: 15px; color: var(--forest); line-height: 1.8; font-style: italic; margin-bottom: 24px; }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--sage); display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 16px; color: white;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; font-weight: 600; color: var(--forest); }
+  .author-since { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .slider-nav { display: flex; gap: 10px; justify-content: center; margin-top: 40px; }
+  .slider-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sand-dark); border: none; cursor: pointer; transition: all 0.3s; padding: 0; }
+  .slider-dot.active { background: var(--terra); width: 24px; border-radius: 4px; }
+
+  /* ===== BLOG ===== */
+  #blog { background: var(--sand); }
+  .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .blog-card { background: var(--ivory); border-radius: 4px; overflow: hidden; transition: transform 0.3s; cursor: pointer; }
+  .blog-card:hover { transform: translateY(-6px); }
+  .blog-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .blog-body { padding: 24px; }
+  .blog-category { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+  .blog-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--forest); line-height: 1.3; margin-bottom: 10px; }
+  .blog-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .blog-meta { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--sand-dark); font-size: 12px; color: var(--text-muted); }
+
+  /* ===== LOCATION ===== */
+  #location { background: var(--ivory); }
+  .location-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .map-embed { border-radius: 4px; overflow: hidden; height: 400px; }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; }
+  .location-info { padding: 20px 0; }
+  .location-detail { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .loc-icon { width: 40px; height: 40px; background: var(--sage-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .loc-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .loc-value { font-size: 15px; color: var(--forest); line-height: 1.6; }
+  .location-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn-sage {
+    font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 50px;
+    background: var(--sage); color: white;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+  }
+  .btn-sage:hover { background: var(--forest); }
+  .btn-terra-outline {
+    font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 12px 26px; border-radius: 50px;
+    background: transparent; color: var(--terra);
+    text-decoration: none; border: 1.5px solid var(--terra);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+  }
+  .btn-terra-outline:hover { background: var(--terra); color: white; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .hour-item { font-size: 14px; color: var(--text-muted); display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--sand-dark); }
+  .hour-item span:last-child { color: var(--forest); font-weight: 500; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--forest); padding: 80px 5% 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--sand); margin-bottom: 16px; display: block; font-weight: 400; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sand); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--sand); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .footer-social { display: flex; gap: 16px; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; text-decoration: none; transition: all 0.3s; }
+  .social-link:hover { border-color: var(--sage); background: rgba(122,158,126,0.15); }
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .whatsapp-float {
+    position: fixed; bottom: 80px; right: 24px; z-index: 999;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-size: 26px;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .whatsapp-pulse {
+    position: absolute; inset: -4px; border-radius: 50%;
+    border: 2px solid rgba(37,211,102,0.4);
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+
+  /* ===== MOBILE BOTTOM BAR ===== */
+  .mobile-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 998;
+    background: var(--ivory);
+    border-top: 1px solid var(--sand-dark);
+    display: none;
+    grid-template-columns: 1fr 1fr 1fr;
+    box-shadow: 0 -4px 20px rgba(45,71,57,0.08);
+  }
+  .mobile-bar-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px 8px; text-decoration: none; gap: 4px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .mobile-bar-btn:nth-child(1) { color: var(--forest); }
+  .mobile-bar-btn:nth-child(2) { background: var(--terra); color: white; }
+  .mobile-bar-btn:nth-child(3) { color: #25D366; }
+  .mobile-bar-btn span { font-size: 20px; }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-in { opacity: 0; transition: opacity 0.8s ease; }
+  .fade-in.visible { opacity: 1; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .about-image-wrap img { height: 400px; }
+    .about-badge { left: 24px; }
+    #meditation { grid-template-columns: 1fr; }
+    .meditation-img { height: 320px; }
+    .location-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 72px 6%; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.1); }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .testimonial-card { min-width: calc(100% - 16px); }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .mobile-bar { display: grid; }
+    body { padding-bottom: 64px; }
+    .whatsapp-float { bottom: 80px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(n) { grid-column: span 1; }
+    #meditation { padding: 0; }
+    .meditation-content { padding: 48px 6%; }
+  }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--forest);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px;
+    transform: translateX(100%); transition: transform 0.4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--sand); text-decoration: none; transition: color 0.3s; }
+  .mobile-menu a:hover { color: var(--terra); }
+  .mobile-close { position: absolute; top: 24px; right: 24px; font-size: 28px; color: var(--sand); background: none; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#programs" onclick="closeMobileMenu()">Programs</a>
+  <a href="#journey" onclick="closeMobileMenu()">Journey</a>
+  <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#location" onclick="closeMobileMenu()">Visit Us</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Sunder Yogshala</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <a href="https://wa.me/919999999999?text=Hello+Sunder+Yogshala+%26+Wellness%2C+I+would+like+information+about+yoga+and+wellness+programs." class="nav-cta" target="_blank">Book Free Session</a>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+  <svg class="hero-lotus" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" stroke="white" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="70" stroke="white" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="50" stroke="white" stroke-width="0.5"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="0.3"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="0.3"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke="white" stroke-width="0.3"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke="white" stroke-width="0.3"/>
+    <path d="M100 40 Q115 65 100 80 Q85 65 100 40Z" fill="white" opacity="0.6"/>
+    <path d="M100 160 Q115 135 100 120 Q85 135 100 160Z" fill="white" opacity="0.6"/>
+    <path d="M40 100 Q65 85 80 100 Q65 115 40 100Z" fill="white" opacity="0.6"/>
+    <path d="M160 100 Q135 85 120 100 Q135 115 160 100Z" fill="white" opacity="0.6"/>
+    <path d="M55 55 Q73 73 70 85 Q58 82 55 55Z" fill="white" opacity="0.4"/>
+    <path d="M145 55 Q127 73 130 85 Q142 82 145 55Z" fill="white" opacity="0.4"/>
+    <path d="M55 145 Q73 127 70 115 Q58 118 55 145Z" fill="white" opacity="0.4"/>
+    <path d="M145 145 Q127 127 130 115 Q142 118 145 145Z" fill="white" opacity="0.4"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Narela, Delhi · Est. 2018</div>
+    <h1 class="hero-title">Transform Your<br><em>Mind, Body</em> & Soul</h1>
+    <p class="hero-sub">Experience authentic yoga, meditation, wellness practices, and holistic healing — thoughtfully designed for the modern seeker.</p>
+    <div class="hero-btns">
+      <a href="#programs" class="btn-primary">Explore Programs</a>
+      <a href="https://wa.me/919999999999?text=Hello+Sunder+Yogshala+%26+Wellness%2C+I+would+like+to+book+a+free+session." class="btn-outline" target="_blank">Book Free Session</a>
+      <a href="https://wa.me/919999999999" class="btn-whatsapp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Explore</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item fade-in">
+    <span class="stat-num">500+</span>
+    <div class="stat-label">Students Transformed</div>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num">11</span>
+    <div class="stat-label">Wellness Programs</div>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num">5.0</span>
+    <div class="stat-label">Average Rating</div>
+  </div>
+  <div class="stat-item fade-in">
+    <span class="stat-num">6+</span>
+    <div class="stat-label">Years of Healing</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-wrap fade-in">
+    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Peaceful yoga practice at Sunder Yogshala">
+    <div class="about-badge">
+      <span class="num">10K+</span>
+      <span>Practice Hours</span>
+    </div>
+  </div>
+  <div class="about-content fade-up">
+    <div class="section-eyebrow">Our Philosophy</div>
+    <h2 class="section-title">A Space For Wellness & Inner Growth</h2>
+    <p class="section-subtitle">Sunder Yogshala & Wellness is dedicated to helping you achieve physical health, mental clarity, emotional balance, and overall well-being through yoga and holistic practices — rooted in tradition, relevant to modern life.</p>
+    <div class="about-values">
+      <div class="about-value">
+        <h4>Authentic Practice</h4>
+        <p>Classical yoga rooted in ancient wisdom and lineage</p>
+      </div>
+      <div class="about-value">
+        <h4>Holistic Healing</h4>
+        <p>Mind, body & soul approached as one whole</p>
+      </div>
+      <div class="about-value">
+        <h4>Personal Attention</h4>
+        <p>Small groups, personalized adjustments, real care</p>
+      </div>
+      <div class="about-value">
+        <h4>Safe Space</h4>
+        <p>Non-judgmental, welcoming environment for all</p>
+      </div>
+    </div>
+    <a href="#programs" class="btn-primary" style="margin-top:36px; display:inline-flex;">Explore Our Programs</a>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="programs-header fade-up">
+    <div class="section-eyebrow">Wellness Programs</div>
+    <h2 class="section-title">Find Your Practice</h2>
+    <p class="section-subtitle">Every program is thoughtfully crafted to meet you where you are — and take you further than you imagined.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Hatha Yoga">
+      <div class="program-body">
+        <div class="program-icon">🌿</div>
+        <h3>Hatha Yoga</h3>
+        <p>Foundational postures and breathwork for balance, flexibility, and inner stillness. Perfect for all levels.</p>
+        <span class="program-tag">All Levels</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&q=80" alt="Power Yoga">
+      <div class="program-body">
+        <div class="program-icon">⚡</div>
+        <h3>Power Yoga</h3>
+        <p>Dynamic sequences that build strength, endurance, and mental focus through continuous, flowing movement.</p>
+        <span class="program-tag">Intermediate</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&q=80" alt="Meditation">
+      <div class="program-body">
+        <div class="program-icon">🪷</div>
+        <h3>Meditation</h3>
+        <p>Guided sessions in mindfulness and deep meditation to quiet the mind, reduce stress, and cultivate presence.</p>
+        <span class="program-tag">All Levels</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1506126279646-a697353d3166?w=600&q=80" alt="Pranayama">
+      <div class="program-body">
+        <div class="program-icon">🌬️</div>
+        <h3>Pranayama</h3>
+        <p>Ancient breathing techniques to energize the body, calm the nervous system, and expand life force.</p>
+        <span class="program-tag">All Levels</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=600&q=80" alt="Women's Wellness">
+      <div class="program-body">
+        <div class="program-icon">🌸</div>
+        <h3>Women's Wellness Yoga</h3>
+        <p>Nurturing practices designed for women's health, hormonal balance, and emotional well-being.</p>
+        <span class="program-tag">Women Only</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=600&q=80" alt="Senior Yoga">
+      <div class="program-body">
+        <div class="program-icon">🌼</div>
+        <h3>Senior Citizen Yoga</h3>
+        <p>Gentle, adaptive practices to improve mobility, strength, and vitality for those 55 and above.</p>
+        <span class="program-tag">55+</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Therapeutic Yoga">
+      <div class="program-body">
+        <div class="program-icon">💚</div>
+        <h3>Therapeutic Yoga</h3>
+        <p>Healing-focused sessions for back pain, stiffness, anxiety, and chronic conditions with expert guidance.</p>
+        <span class="program-tag">Healing</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80" alt="Stress Relief">
+      <div class="program-body">
+        <div class="program-icon">🕊️</div>
+        <h3>Stress Relief Programs</h3>
+        <p>Specially designed to help you decompress, restore equilibrium, and return to calm — mind and body.</p>
+        <span class="program-tag">All Levels</span>
+      </div>
+    </div>
+    <div class="program-card fade-up">
+      <img class="program-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Weight Management">
+      <div class="program-body">
+        <div class="program-icon">⚖️</div>
+        <h3>Weight Management Yoga</h3>
+        <p>Holistic approach combining active asanas, metabolism-boosting flows, and mindful eating guidance.</p>
+        <span class="program-tag">Wellness</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="fade-up" style="text-align:center; margin-bottom:64px;">
+    <div class="section-eyebrow" style="justify-content:center;">Why Yoga</div>
+    <h2 class="section-title" style="color:white; margin:0 auto 16px;">What Yoga Does For You</h2>
+    <p class="section-subtitle" style="margin:0 auto; color:rgba(255,255,255,0.55);">A consistent yoga practice touches every dimension of your wellbeing — not just the physical.</p>
+  </div>
+  <div class="benefits-grid fade-up">
+    <div class="benefit-item">
+      <span class="benefit-icon">🧘</span>
+      <h3>Flexibility & Strength</h3>
+      <p>Systematic stretching and resistance work that improves range of motion and builds functional strength over time.</p>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">🧠</span>
+      <h3>Mental Clarity</h3>
+      <p>Breathing practices and meditation calm the mental chatter and sharpen focus, clarity, and cognitive resilience.</p>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">🌙</span>
+      <h3>Deeper Sleep</h3>
+      <p>Evening practices signal the nervous system to wind down, supporting faster sleep onset and deeper rest.</p>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">💆</span>
+      <h3>Stress Dissolves</h3>
+      <p>Conscious breathwork activates the parasympathetic nervous system, naturally reducing cortisol and anxiety.</p>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">⚡</span>
+      <h3>Renewed Energy</h3>
+      <p>Pranayama and dynamic flows increase prana flow, leaving you energized and vitally alive throughout the day.</p>
+    </div>
+    <div class="benefit-item">
+      <span class="benefit-icon">❤️</span>
+      <h3>Emotional Balance</h3>
+      <p>Regular practice builds emotional intelligence, resilience, and a grounded, steady relationship with your feelings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY JOURNEY -->
+<section id="journey">
+  <div class="fade-up" style="max-width:560px;">
+    <div class="section-eyebrow">The Practice</div>
+    <h2 class="section-title">Your Daily Wellness Journey</h2>
+    <p class="section-subtitle">Each session is a complete journey inward — from breath to body to stillness to life.</p>
+  </div>
+  <div class="journey-wrap">
+    <div class="journey-step fade-up">
+      <div class="journey-num">I</div>
+      <div class="journey-content">
+        <h3>Breathing Practice</h3>
+        <p>We begin by grounding through the breath. Gentle pranayama techniques awaken the body and settle the mind before movement begins.</p>
+        <span class="journey-tag">Pranayama · 10 min</span>
+      </div>
+    </div>
+    <div class="journey-connector"></div>
+    <div class="journey-step fade-up">
+      <div class="journey-num">II</div>
+      <div class="journey-content">
+        <h3>Yoga Flow</h3>
+        <p>A mindfully sequenced series of asanas chosen for your body's needs that day — building heat, opening, and releasing.</p>
+        <span class="journey-tag">Asana Practice · 40 min</span>
+      </div>
+    </div>
+    <div class="journey-connector"></div>
+    <div class="journey-step fade-up">
+      <div class="journey-num">III</div>
+      <div class="journey-content">
+        <h3>Guided Meditation</h3>
+        <p>With the body open and the breath steady, we turn attention inward through structured meditation and stillness.</p>
+        <span class="journey-tag">Dhyana · 15 min</span>
+      </div>
+    </div>
+    <div class="journey-connector"></div>
+    <div class="journey-step fade-up">
+      <div class="journey-num">IV</div>
+      <div class="journey-content">
+        <h3>Mindfulness & Savasana</h3>
+        <p>Full integration through complete rest in savasana — the most important posture, allowing all that was practiced to settle and renew.</p>
+        <span class="journey-tag">Integration · 10 min</span>
+      </div>
+    </div>
+    <div class="journey-connector"></div>
+    <div class="journey-step fade-up">
+      <div class="journey-num">V</div>
+      <div class="journey-content">
+        <h3>Balanced Living</h3>
+        <p>Practical wisdom shared — nutrition guidance, lifestyle habits, and mindfulness tools to carry your practice into daily life.</p>
+        <span class="journey-tag">Lifestyle Wisdom</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header fade-up">
+    <div class="section-eyebrow">The Studio</div>
+    <h2 class="section-title">Life at Sunder Yogshala</h2>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1588286840104-8957b019727f?w=800&q=80" alt="Group yoga class">
+      <div class="gallery-caption"><span>Group Practice</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1602192509154-0b900ee1f851?w=600&q=80" alt="Meditation session">
+      <div class="gallery-caption"><span>Morning Meditation</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1510894347713-fc3dc6166b18?w=600&q=80" alt="Yoga pose">
+      <div class="gallery-caption"><span>Asana Practice</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&q=80" alt="Pranayama breathing">
+      <div class="gallery-caption"><span>Pranayama</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Wellness workshop">
+      <div class="gallery-caption"><span>Wellness Workshop</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1531844251246-9a1bfacd6ada?w=800&q=80" alt="Peaceful studio">
+      <div class="gallery-caption"><span>The Studio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDITATION -->
+<section id="meditation">
+  <img class="meditation-img" src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=800&q=80" alt="Peaceful meditation space">
+  <div class="meditation-content">
+    <div class="section-eyebrow" style="color:var(--sand);">Meditation & Stillness</div>
+    <h2 class="section-title" style="color:white;">The Art of Being Present</h2>
+    <p class="section-subtitle" style="color:rgba(255,255,255,0.6);">Our meditation classes are crafted to help you reduce mental noise, cultivate focus, and find the deep stillness that lives beneath all activity.</p>
+    <div class="meditation-features">
+      <div class="meditation-feature">
+        <div class="med-dot"></div>
+        <p>Breath-anchored mindfulness to train steady, non-reactive awareness</p>
+      </div>
+      <div class="meditation-feature">
+        <div class="med-dot"></div>
+        <p>Yoga nidra (conscious deep rest) for profound nervous system recovery</p>
+      </div>
+      <div class="meditation-feature">
+        <div class="med-dot"></div>
+        <p>Mantra and visualization practices from classical yoga tradition</p>
+      </div>
+      <div class="meditation-feature">
+        <div class="med-dot"></div>
+        <p>Practical tools to bring meditative awareness into everyday moments</p>
+      </div>
+    </div>
+    <a href="https://wa.me/919999999999?text=Hello+Sunder+Yogshala%2C+I%27m+interested+in+the+Meditation+program." class="btn-primary" style="margin-top:36px; width:fit-content;" target="_blank">Begin Your Practice</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header fade-up">
+    <div class="section-eyebrow">Student Voices</div>
+    <h2 class="section-title">What Our Community Says</h2>
+    <div class="rating-row">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text">5.0 · 49+ Reviews on Google</span>
+    </div>
+  </div>
+  <div class="testimonials-slider" id="testimonialSlider">
+    <div class="testimonials-track" id="testimonialTrack">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I joined Sunder Yogshala feeling completely burnt out from work. After three months of morning yoga and meditation, I feel like a different person — calmer, stronger, and genuinely happy. This place changed my life.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PK</div>
+          <div>
+            <div class="author-name">Priya Kapoor</div>
+            <div class="author-since">Member since 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The therapeutic yoga program helped me recover from chronic back pain that doctors couldn't fix. The instructor's knowledge is extraordinary, and the environment is incredibly peaceful and welcoming.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RS</div>
+          <div>
+            <div class="author-name">Rajesh Sharma</div>
+            <div class="author-since">Member since 2022</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">As a working mother, I needed something for me. The women's wellness class at Sunder Yogshala is exactly that — a sacred, nurturing space. I leave every session feeling restored and reconnected to myself.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div>
+            <div class="author-name">Anjali Mehta</div>
+            <div class="author-since">Member since 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">My 68-year-old father now attends the senior yoga class and has better mobility than he did 10 years ago. The instructor's patience, care, and expertise with older students is truly exceptional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">VG</div>
+          <div>
+            <div class="author-name">Vikram Gupta</div>
+            <div class="author-since">Family member, 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I had tried many yoga studios before but never felt truly at home. Sunder Yogshala is different — the teachings are authentic, the community is warm, and every class leaves you genuinely transformed.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">NC</div>
+          <div>
+            <div class="author-name">Neha Chauhan</div>
+            <div class="author-since">Member since 2021</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slider-nav" id="sliderNav">
+    <button class="slider-dot active" onclick="goToSlide(0)"></button>
+    <button class="slider-dot" onclick="goToSlide(1)"></button>
+    <button class="slider-dot" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="blog-header fade-up">
+    <div>
+      <div class="section-eyebrow">Wellness Wisdom</div>
+      <h2 class="section-title">From Our Teachers</h2>
+    </div>
+    <a href="#" style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--terra); text-decoration:none;">All Articles →</a>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card fade-up">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80" alt="Morning yoga">
+      <div class="blog-body">
+        <div class="blog-category">Yoga Tips</div>
+        <h3>Why Morning Yoga Changes Everything About Your Day</h3>
+        <p>The first 30 minutes after waking set the tone for everything that follows. Here's what a morning practice does for your mind and body.</p>
+        <div class="blog-meta">
+          <span>June 2025</span>
+          <span>·</span>
+          <span>5 min read</span>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&q=80" alt="Meditation">
+      <div class="blog-body">
+        <div class="blog-category">Meditation</div>
+        <h3>Pranayama for Beginners: 3 Breathing Practices to Start Today</h3>
+        <p>You don't need years of practice to access the power of conscious breathing. These three techniques work from day one.</p>
+        <div class="blog-meta">
+          <span>May 2025</span>
+          <span>·</span>
+          <span>7 min read</span>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <img class="blog-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Healthy food">
+      <div class="blog-body">
+        <div class="blog-category">Mindful Living</div>
+        <h3>Eating With Awareness: How Mindfulness Transforms Your Relationship With Food</h3>
+        <p>True wellness begins at the table. Ancient yogic principles of ahara offer a surprisingly practical guide to healthy eating.</p>
+        <div class="blog-meta">
+          <span>April 2025</span>
+          <span>·</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-wrap">
+    <div class="fade-in">
+      <div class="map-embed">
+        <iframe 
+          src="https://maps.google.com/maps?q=2140+Mandi+Nai+Basti+Extension+Narela+Delhi+110040&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    <div class="location-info fade-up">
+      <div class="section-eyebrow">Visit Us</div>
+      <h2 class="section-title">Come Find Your Calm</h2>
+      <div class="location-detail">
+        <div class="loc-icon">📍</div>
+        <div>
+          <div class="loc-label">Address</div>
+          <div class="loc-value">First Floor, 2140, Mandi Nai Basti Extension<br>Narela, Delhi — 110040</div>
+        </div>
+      </div>
+      <div class="location-detail">
+        <div class="loc-icon">⏰</div>
+        <div>
+          <div class="loc-label">Class Timings</div>
+          <div class="hours-grid">
+            <div class="hour-item"><span>Morning</span><span>6:00 – 8:00 AM</span></div>
+            <div class="hour-item"><span>Evening</span><span>6:00 – 8:00 PM</span></div>
+            <div class="hour-item"><span>Mon – Sat</span><span>Both sessions</span></div>
+            <div class="hour-item"><span>Sunday</span><span>7:00 – 9:00 AM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="location-btns">
+        <a href="https://maps.app.goo.gl/rVNL5CFaHfk1sNGn7" target="_blank" class="btn-sage">Get Directions</a>
+        <a href="tel:+919999999999" class="btn-terra-outline">📞 Call Now</a>
+        <a href="https://wa.me/919999999999" target="_blank" class="btn-whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Sunder Yogshala & Wellness</span>
+      <p>A sanctuary for authentic yoga, meditation, and holistic healing in the heart of Narela, Delhi. We are here to help you return to yourself.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Hatha Yoga</a></li>
+        <li><a href="#programs">Power Yoga</a></li>
+        <li><a href="#programs">Meditation</a></li>
+        <li><a href="#programs">Pranayama</a></li>
+        <li><a href="#programs">Therapeutic Yoga</a></li>
+        <li><a href="#programs">Senior Yoga</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">Our Philosophy</a></li>
+        <li><a href="#journey">Daily Journey</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#blog">Wellness Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://wa.me/919999999999" target="_blank">WhatsApp Us</a></li>
+        <li><a href="tel:+919999999999">Call Now</a></li>
+        <li><a href="https://maps.app.goo.gl/rVNL5CFaHfk1sNGn7" target="_blank">Get Directions</a></li>
+        <li><a href="#location">Visit the Studio</a></li>
+        <li><a href="https://wa.me/919999999999?text=I+would+like+to+book+a+free+session." target="_blank">Book Free Session</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sunder Yogshala & Wellness · Narela, Delhi. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="#" class="social-link" style="color:rgba(255,255,255,0.5);">📸</a>
+      <a href="#" class="social-link" style="color:rgba(255,255,255,0.5);">👥</a>
+      <a href="https://wa.me/919999999999" class="social-link" style="color:rgba(255,255,255,0.5);" target="_blank">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919999999999?text=Hello+Sunder+Yogshala+%26+Wellness%2C+I+would+like+information+about+yoga+and+wellness+programs." 
+   class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <div class="whatsapp-pulse"></div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- MOBILE BOTTOM BAR -->
+<div class="mobile-bar">
+  <a href="tel:+919999999999" class="mobile-bar-btn">
+    <span>📞</span>Call
+  </a>
+  <a href="https://wa.me/919999999999?text=I+would+like+to+book+a+free+session." class="mobile-bar-btn" target="_blank">
+    <span>🧘</span>Book Session
+  </a>
+  <a href="https://wa.me/919999999999" class="mobile-bar-btn" target="_blank">
+    <span>💬</span>WhatsApp
+  </a>
+</div>
+
+<script>
+  // Nav scroll behavior
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+
+  // Testimonials slider
+  let currentSlide = 0;
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.querySelectorAll('.slider-dot');
+  const cards = document.querySelectorAll('.testimonial-card');
+  const visibleCards = window.innerWidth < 768 ? 1 : 3;
+
+  function goToSlide(index) {
+    currentSlide = index;
+    const cardWidth = cards[0].offsetWidth + 16;
+    track.style.transform = `translateX(-${index * cardWidth}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+
+  // Auto-advance testimonials
+  setInterval(() => {
+    const maxSlide = window.innerWidth < 768 ? 4 : 2;
+    currentSlide = (currentSlide + 1) % (maxSlide + 1);
+    if (currentSlide > maxSlide) currentSlide = 0;
+    goToSlide(currentSlide);
+  }, 4500);
+
+  // Stagger animation delays for program cards
+  document.querySelectorAll('.program-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.06}s`;
+  });
+</script>
+</body>
+</html>
